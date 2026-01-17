@@ -12,5 +12,6 @@ ZMK_MACRO(u_upper_umlaut, bindings = <&macro_press &kp LALT>, <&macro_tap &kp KP
 ZMK_MACRO(elixir_pipe, bindings = <&kp PIPE &kp GREATER_THAN>;)
 ZMK_MACRO(l_dash_arrow, bindings = <&kp LESS_THAN &kp MINUS>;)
 ZMK_MACRO(r_dash_arrow, bindings = <&kp MINUS &kp GREATER_THAN>;)
-ZMK_MACRO(l_equals_arrow, bindings = <&kp LESS_THAN &kp EQUAL>;)\
+ZMK_MACRO(l_equals_arrow, bindings = <&kp LESS_THAN &kp EQUAL>;)
 ZMK_MACRO(r_equals_arrow, bindings = <&kp EQUAL &kp GREATER_THAN>;)
+ZMK_MACRO(triple_grave, bindings = <&kp GRAVE &kp GRAVE &kp GRAVE>;)

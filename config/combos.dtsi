@@ -9,7 +9,6 @@
 // ZMK_COMBO(name, bindings, keys, layers, combo_timeout = 50, combo_idle = -1, combo_vaargs)
 
 #define SHORTER_TIMEOUT 18 // default is 50ms
-
 #define LONGER_IDLE 50 // default is disabled
 
 // Random combos
@@ -17,9 +16,10 @@ ZMK_COMBO(caps, &kp CAPS, 24 25)
 
 // Fast symbols left hand
 ZMK_COMBO(double_quote, &kp DQT, 13 14)
-ZMK_COMBO(grave, &kp GRAVE, 25 26, DVORAK, SHORTER_TIMEOUT, LONGER_IDLE)
-ZMK_COMBO(tilde, &kp TILDE, 25 27, DVORAK, SHORTER_TIMEOUT, LONGER_IDLE) 
+ZMK_COMBO(grave, &kp GRAVE, 13 25)
+ZMK_COMBO(tilde, &kp TILDE, 14 26)
 ZMK_COMBO(colon, &kp COLON, 37 38)
+ZMK_COMBO(triple_grave, &triple_grave, 13 15)
 
 ZMK_COMBO(l_angle, &kp LESS_THAN, 14 15)
 ZMK_COMBO(r_angle, &kp GREATER_THAN, 15 16)
@@ -27,14 +27,16 @@ ZMK_COMBO(r_angle, &kp GREATER_THAN, 15 16)
 // Fast symbols right hand
 ZMK_COMBO(l_brace, &kp LBRC, 19 20)
 ZMK_COMBO(r_brace, &kp RBRC, 20 21)
-ZMK_COMBO(l_paren, &kp LPAR, 31 32, DVORAK, SHORTER_TIMEOUT, LONGER_IDLE) // this is th so rolled very quickly in normal typing
-ZMK_COMBO(r_paren, &kp RPAR, 32 33, DVORAK, SHORTER_TIMEOUT, LONGER_IDLE)
+// gotta keep horizontal combos off home row. too many accidental presses from fast rolled pairs (th)
+ZMK_COMBO(l_paren, &kp LPAR, 19 31)
+ZMK_COMBO(r_paren, &kp RPAR, 20 32)
+
 ZMK_COMBO(l_bracket, &kp LBKT, 45 46)
 ZMK_COMBO(r_bracket, &kp RBKT, 46 47)
 
 ZMK_COMBO(plus, &kp PLUS, 21 22)
-ZMK_COMBO(equals, &kp EQUAL, 33 34, DVORAK, SHORTER_TIMEOUT, LONGER_IDLE)
-ZMK_COMBO(underscore, &kp UNDERSCORE, 33 35)
+ZMK_COMBO(equals, &kp EQUAL, 22 34)
+ZMK_COMBO(underscore, &kp UNDERSCORE, 47 48)
 
 // Fast macros
 ZMK_COMBO(elixir_pipe, &elixir_pipe, 11 15) // \| and .> keys
@@ -45,15 +47,9 @@ ZMK_COMBO(r_equals_arrow, &r_equals_arrow, 15 34)
 
 // common keyboard shortcuts
 // TODO: create windows layer
-ZMK_COMBO(undo, &kp LG(Z), 26 37)
-ZMK_COMBO(redo, &kp LS(LG(Z)), 33 48)
-
 ZMK_COMBO(copy, &kp LG(C), 38 39)
 ZMK_COMBO(cut, &kp LG(X), 39 40)
 ZMK_COMBO(paste, &kp LG(V), 38 40)
-
-ZMK_COMBO(save, &kp LG(S), 26 27, DVORAK, SHORTER_TIMEOUT, LONGER_IDLE)
-ZMK_COMBO(find, &kp LG(F), 27 28, DVORAK, SHORTER_TIMEOUT, LONGER_IDLE)
 
 // German symbols
 
