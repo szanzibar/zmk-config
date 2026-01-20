@@ -4,6 +4,18 @@
 
 #include <dt-bindings/zmk/pointing.h>
 
+&mmv {
+  acceleration-exponent = <1>;
+  time-to-max-speed-ms = <500>;
+  delay-ms = <0>;
+};
+
+&msc {
+  acceleration-exponent = <0>;
+  delay-ms = <0>;
+};
+
+
 #define U_MS_U &mmv MOVE_UP
 #define U_MS_D &mmv MOVE_DOWN
 #define U_MS_L &mmv MOVE_LEFT

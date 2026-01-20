@@ -1,3 +1,5 @@
+// ZMK_MACRO comes from zmk-helpers by urob
+
 // German symbols (windows)
 ZMK_MACRO(a_um, bindings = <&macro_press &kp LALT>, <&macro_tap &kp KP_N1 &kp KP_N3 &kp KP_N2>, <&macro_release &kp LALT>;)
 ZMK_MACRO(o_um, bindings = <&macro_press &kp LALT>, <&macro_tap &kp KP_N1 &kp KP_N4 &kp KP_N8>, <&macro_release &kp LALT>;)
