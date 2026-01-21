@@ -13,7 +13,10 @@ ARTIFACTS_DIR="$SCRIPT_DIR/artifacts"
 DOCKER_IMAGE="zmkfirmware/zmk-dev-arm:3.5"
 
 # Define your builds here: "board|shield"
+# Testing with stock nice_view first to diagnose garbled display
 BUILDS=(
+    # "nice_nano_v2|lily58_left nice_view_adapter nice_view"
+    # "nice_nano_v2|lily58_right nice_view_adapter nice_view"
     "nice_nano_v2|lily58_left nice_view_adapter nice_epaper"
     "nice_nano_v2|lily58_right nice_view_adapter nice_epaper"
 )
@@ -38,22 +41,52 @@ $CONTAINER_CMD run --rm \
     "$DOCKER_IMAGE" \
     bash -c "west init -l config/ 2>/dev/null || true; west update; west zephyr-export"
 
-# Build each configuration
-for build in "${BUILDS[@]}"; do
+# Build each configuration in parallel
+build_one() {
+    local build="$1"
     IFS='|' read -r board shield <<< "$build"
-    build_name="${shield// /_}-${board}"
+    local build_name="${shield// /_}-${board}"
     
-    echo "Building: $board with shield: $shield"
+    echo "🔨 Building: $board with shield: $shield"
     
     $CONTAINER_CMD run --rm \
         -v "$ZMK_DIR:/workspace:Z" \
         -w /workspace \
         "$DOCKER_IMAGE" \
-        bash -c "west zephyr-export && cd zmk/app && west build -p -d build/$build_name -b $board -- -DSHIELD=\"$shield\" -DZMK_CONFIG=/workspace/config"
+        bash -c "west zephyr-export && cd zmk/app && west build -p -d build/$build_name -b $board -- -DSHIELD=\"$shield\" -DZMK_CONFIG=/workspace/config" \
+        > /tmp/build_${build_name}.log 2>&1
     
-    cp "$ZMK_DIR/zmk/app/build/$build_name/zephyr/zmk.uf2" "$ARTIFACTS_DIR/${build_name}-zmk.uf2"
-    echo "✓ Built: ${build_name}-zmk.uf2"
+    local status=$?
+    if [ $status -eq 0 ]; then
+        cp "$ZMK_DIR/zmk/app/build/$build_name/zephyr/zmk.uf2" "$ARTIFACTS_DIR/${build_name}-zmk.uf2"
+        echo "✓ Built: ${build_name}-zmk.uf2"
+    else
+        echo "❌ Failed: ${build_name}"
+        echo "   Log: /tmp/build_${build_name}.log"
+        return 1
+    fi
+}
+
+# Start all builds in parallel
+pids=()
+for build in "${BUILDS[@]}"; do
+    build_one "$build" &
+    pids+=($!)
 done
+
+# Wait for all builds and track failures
+failed=0
+for pid in "${pids[@]}"; do
+    if ! wait $pid; then
+        failed=1
+    fi
+done
+
+if [ $failed -eq 1 ]; then
+    echo ""
+    echo "⚠ Some builds failed. Check logs above."
+    exit 1
+fi
 
 echo ""
 echo "Done! Artifacts in: $ARTIFACTS_DIR"

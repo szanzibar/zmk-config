@@ -1,0 +1,6 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "./build-local.sh": true,
+        "./flash.sh": true
+    }
+}
