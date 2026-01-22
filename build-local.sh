@@ -10,7 +10,12 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ZMK_DIR="${ZMK_DIR:-$HOME/zmk-workspace}"
 ZMK_CONFIG_DIR="$SCRIPT_DIR/config"
 ARTIFACTS_DIR="$SCRIPT_DIR/artifacts"
+LOGS_DIR="$SCRIPT_DIR/logs"
 DOCKER_IMAGE="zmkfirmware/zmk-dev-arm:3.5"
+
+# Clear and create logs directory
+rm -rf "$LOGS_DIR"
+mkdir -p "$LOGS_DIR"
 
 # Define your builds here: "board|shield"
 # Testing with stock nice_view first to diagnose garbled display
@@ -52,9 +57,10 @@ build_one() {
     $CONTAINER_CMD run --rm \
         -v "$ZMK_DIR:/workspace:Z" \
         -w /workspace \
+        -e ZEPHYR_BASE=/workspace/zephyr \
         "$DOCKER_IMAGE" \
         bash -c "west zephyr-export && cd zmk/app && west build -p -d build/$build_name -b $board -- -DSHIELD=\"$shield\" -DZMK_CONFIG=/workspace/config" \
-        > /tmp/build_${build_name}.log 2>&1
+        > "$LOGS_DIR/build_${build_name}.log" 2>&1
     
     local status=$?
     if [ $status -eq 0 ]; then
@@ -62,7 +68,7 @@ build_one() {
         echo "✓ Built: ${build_name}-zmk.uf2"
     else
         echo "❌ Failed: ${build_name}"
-        echo "   Log: /tmp/build_${build_name}.log"
+        echo "   Log: $LOGS_DIR/build_${build_name}.log"
         return 1
     fi
 }
