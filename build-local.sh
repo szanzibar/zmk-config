@@ -68,7 +68,6 @@ build_one() {
         echo "✓ Built: ${build_name}-zmk.uf2"
     else
         echo "❌ Failed: ${build_name}"
-        echo "   Log: $LOGS_DIR/build_${build_name}.log"
         return 1
     fi
 }
@@ -81,16 +80,24 @@ for build in "${BUILDS[@]}"; do
 done
 
 # Wait for all builds and track failures
-failed=0
-for pid in "${pids[@]}"; do
-    if ! wait $pid; then
-        failed=1
+failed_builds=()
+for i in "${!pids[@]}"; do
+    if ! wait ${pids[$i]}; then
+        failed_builds+=("${BUILDS[$i]}")
     fi
 done
 
-if [ $failed -eq 1 ]; then
+if [ ${#failed_builds[@]} -gt 0 ]; then
     echo ""
-    echo "⚠ Some builds failed. Check logs above."
+    echo "⚠ Some builds failed:"
+    for build in "${failed_builds[@]}"; do
+        IFS='|' read -r board shield <<< "$build"
+        build_name="${shield// /_}-${board}"
+        echo ""
+        echo "=== Error output for ${build_name} ==="
+        grep -E "(error:|Error|FATAL|failed|parse error)" "$LOGS_DIR/build_${build_name}.log" 2>/dev/null || tail -30 "$LOGS_DIR/build_${build_name}.log"
+        echo "=== End error output ==="
+    done
     exit 1
 fi
 

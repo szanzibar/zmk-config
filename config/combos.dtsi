@@ -52,7 +52,14 @@ ZMK_COMBO(cut, &kp LG(X), 39 40)
 ZMK_COMBO(paste, &kp LG(V), 38 40)
 
 // German symbols
+ZMK_COMBO(a_um_mac, &a_um_mac, 25 57)
+ZMK_COMBO(o_um_mac, &o_um_mac, 26 57)
+ZMK_COMBO(u_um_mac, &u_um_mac, 28 57)
+ZMK_COMBO(ss_mac, &ss_mac, 34 57)
 
+ZMK_COMBO(a_upper_umlaut_mac, &a_upper_umlaut_mac, 25 49 57)
+ZMK_COMBO(o_upper_umlaut_mac, &o_upper_umlaut_mac, 26 49 57)
+ZMK_COMBO(u_upper_umlaut_mac, &u_upper_umlaut_mac, 28 49 57)
 
 // F key vertical combos
 ZMK_COMBO(f1, &kp F1, 0 12)

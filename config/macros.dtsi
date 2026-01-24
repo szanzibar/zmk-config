@@ -10,6 +10,16 @@ ZMK_MACRO(a_upper_umlaut, bindings = <&macro_press &kp LALT>, <&macro_tap &kp KP
 ZMK_MACRO(o_upper_umlaut, bindings = <&macro_press &kp LALT>, <&macro_tap &kp KP_N1 &kp KP_N5 &kp KP_N3>, <&macro_release &kp LALT>;)
 ZMK_MACRO(u_upper_umlaut, bindings = <&macro_press &kp LALT>, <&macro_tap &kp KP_N1 &kp KP_N5 &kp KP_N4>, <&macro_release &kp LALT>;)
 
+// German symbols (macOS) option + u for umlaut, then letter (option + s for ß)
+ZMK_MACRO(a_um_mac, bindings = <&macro_press &kp LALT>, <&macro_tap &kp U>, <&macro_release &kp LALT>, <&macro_tap &kp A>;)
+ZMK_MACRO(o_um_mac, bindings = <&macro_press &kp LALT>, <&macro_tap &kp U>, <&macro_release &kp LALT>, <&macro_tap &kp O>;)
+ZMK_MACRO(u_um_mac, bindings = <&macro_press &kp LALT>, <&macro_tap &kp U>, <&macro_release &kp LALT>, <&macro_tap &kp U>;) 
+ZMK_MACRO(ss_mac, bindings = <&macro_press &kp LALT>, <&macro_tap &kp S>, <&macro_release &kp LALT>;)
+
+ZMK_MACRO(a_upper_umlaut_mac, bindings = <&macro_press &kp LALT>, <&macro_tap &kp U>, <&macro_release &kp LALT>, <&macro_press &kp LSHIFT>, <&macro_tap &kp A>, <&macro_release &kp LSHIFT>;)
+ZMK_MACRO(o_upper_umlaut_mac, bindings = <&macro_press &kp LALT>, <&macro_tap &kp U>, <&macro_release &kp LALT>, <&macro_press &kp LSHIFT>, <&macro_tap &kp O>, <&macro_release &kp LSHIFT>;)
+ZMK_MACRO(u_upper_umlaut_mac, bindings = <&macro_press &kp LALT>, <&macro_tap &kp U>, <&macro_release &kp LALT>, <&macro_press &kp LSHIFT>, <&macro_tap &kp U>, <&macro_release &kp LSHIFT>;)
+
 // common multi character symbols/ligatures
 ZMK_MACRO(elixir_pipe, bindings = <&kp PIPE &kp GREATER_THAN>;)
 ZMK_MACRO(l_dash_arrow, bindings = <&kp LESS_THAN &kp MINUS>;)
