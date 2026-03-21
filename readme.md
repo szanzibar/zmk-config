@@ -15,3 +15,9 @@ This is ZMK firmware configuration for my Lilly58. A few things that shape my co
   - Plus dedicated macro combos for my most common keyboard shortcuts, usually on my non mouse hand, such as copy, cut, paste, etc
 - Home row mods are not for me. I have too much muscle memory with Ctrl & shift, and enough thumb keys to cover all my modifier needs without needing to deal with hacks and timing.
 - Currently switching between the qwerty gaming layer and dvorak for typing is really cumbersome. Is there a very fast way I can switch between gaming and typing?
+
+## Flashing
+
+1. Build with `./build-local.sh`
+2. Run `./flash.sh`
+3. Put the **right** side into bootloader mode first, then the **left** side. Or connect both at the same time.
