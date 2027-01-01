@@ -1,106 +1,56 @@
 #!/bin/bash
-set -e
+# Builds every entry of build.yaml in ZMK's own container and puts the firmware in artifacts/.
+set -euo pipefail
 
-# =============================================================================
-# ZMK Local Build Script (Container-based)
-# Uses your config/west.yml to initialize the workspace with external modules
-# =============================================================================
+cd "$(dirname "${BASH_SOURCE[0]}")"
+WORKSPACE="${ZMK_DIR:-$HOME/zmk-workspace}"
+mkdir -p artifacts logs "$WORKSPACE"
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ZMK_DIR="${ZMK_DIR:-$HOME/zmk-workspace}"
-ZMK_CONFIG_DIR="$SCRIPT_DIR/config"
-ARTIFACTS_DIR="$SCRIPT_DIR/artifacts"
-LOGS_DIR="$SCRIPT_DIR/logs"
-DOCKER_IMAGE="zmkfirmware/zmk-dev-arm:3.5"
-
-# Clear and create logs directory
-rm -rf "$LOGS_DIR"
-mkdir -p "$LOGS_DIR"
-
-# Define your builds here: "board|shield"
-# Testing with stock nice_view first to diagnose garbled display
-BUILDS=(
-    # "nice_nano_v2|lily58_left nice_view_adapter nice_view"
-    # "nice_nano_v2|lily58_right nice_view_adapter nice_view"
-    "nice_nano_v2|lily58_left nice_view_adapter nice_epaper"
-    "nice_nano_v2|lily58_right nice_view_adapter nice_epaper"
-)
-
-# Detect container runtime
-CONTAINER_CMD=$(command -v docker || command -v podman) || {
-    echo "Error: Neither docker nor podman found."
-    exit 1
+in_container() {
+    docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp \
+        -v "$WORKSPACE:/workspace" \
+        -v "$PWD/config:/workspace/config:ro" \
+        -v "$PWD:/zmk-config:ro" \
+        -w /workspace zmkfirmware/zmk-build-arm:4.1 "$@"
 }
 
-mkdir -p "$ARTIFACTS_DIR"
-mkdir -p "$ZMK_DIR"
+if ! cmp -s config/west.yml "$WORKSPACE/fetched-west.yml"; then
+    echo "Fetching ZMK..."
+    [ -d "$WORKSPACE/.west" ] || in_container west init -l config > /dev/null
+    in_container west update --narrow --fetch-opt=--depth=1 > logs/fetch.log 2>&1
+    cp config/west.yml "$WORKSPACE/fetched-west.yml"
+fi
 
-# Copy config into workspace so west can find it
-echo "Syncing config files..."
-rsync -a --delete "$ZMK_CONFIG_DIR/" "$ZMK_DIR/config/"
-
-echo "Updating west workspace..."
-$CONTAINER_CMD run --rm \
-    -v "$ZMK_DIR:/workspace:Z" \
-    -w /workspace \
-    "$DOCKER_IMAGE" \
-    bash -c "west init -l config/ 2>/dev/null || true; west update; west zephyr-export"
-
-# Build each configuration in parallel
-build_one() {
-    local build="$1"
-    IFS='|' read -r board shield <<< "$build"
-    local build_name="${shield// /_}-${board}"
-    
-    echo "🔨 Building: $board with shield: $shield"
-    
-    $CONTAINER_CMD run --rm \
-        -v "$ZMK_DIR:/workspace:Z" \
-        -w /workspace \
-        -e ZEPHYR_BASE=/workspace/zephyr \
-        "$DOCKER_IMAGE" \
-        bash -c "west zephyr-export && cd zmk/app && west build -p -d build/$build_name -b $board -- -DSHIELD=\"$shield\" -DZMK_CONFIG=/workspace/config" \
-        > "$LOGS_DIR/build_${build_name}.log" 2>&1
-    
-    local status=$?
-    if [ $status -eq 0 ]; then
-        cp "$ZMK_DIR/zmk/app/build/$build_name/zephyr/zmk.uf2" "$ARTIFACTS_DIR/${build_name}-zmk.uf2"
-        echo "✓ Built: ${build_name}-zmk.uf2"
+build() {
+    local name="$1" board="$2" shield="$3"
+    rm -f "artifacts/$name.uf2"
+    if in_container sh -c 'west zephyr-export && exec west build "$@"' build \
+        -p auto -s zmk/app -d "build/$name" -b "$board" -- \
+        -DSHIELD="$shield" -DZMK_CONFIG=/workspace/config -DZMK_EXTRA_MODULES=/zmk-config \
+        > "logs/$name.log" 2>&1; then
+        cp "$WORKSPACE/build/$name/zephyr/zmk.uf2" "artifacts/$name.uf2"
+        echo "Built artifacts/$name.uf2"
     else
-        echo "❌ Failed: ${build_name}"
+        echo "Failed $name, see logs/$name.log"
+        grep -E "error:|Error|FATAL|failed" "logs/$name.log" | head -20 || tail -30 "logs/$name.log"
         return 1
     fi
 }
 
-# Start all builds in parallel
+targets=$(in_container python3 -c '
+import yaml
+for build in yaml.safe_load(open("/zmk-config/build.yaml"))["include"]:
+    print(build["artifact-name"], build["board"], build["shield"], sep="|")
+')
+
 pids=()
-for build in "${BUILDS[@]}"; do
-    build_one "$build" &
+while IFS='|' read -r name board shield; do
+    build "$name" "$board" "$shield" < /dev/null &
     pids+=($!)
+done <<< "$targets"
+
+status=0
+for pid in "${pids[@]}"; do
+    wait "$pid" || status=1
 done
-
-# Wait for all builds and track failures
-failed_builds=()
-for i in "${!pids[@]}"; do
-    if ! wait ${pids[$i]}; then
-        failed_builds+=("${BUILDS[$i]}")
-    fi
-done
-
-if [ ${#failed_builds[@]} -gt 0 ]; then
-    echo ""
-    echo "⚠ Some builds failed:"
-    for build in "${failed_builds[@]}"; do
-        IFS='|' read -r board shield <<< "$build"
-        build_name="${shield// /_}-${board}"
-        echo ""
-        echo "=== Error output for ${build_name} ==="
-        grep -E "(error:|Error|FATAL|failed|parse error)" "$LOGS_DIR/build_${build_name}.log" 2>/dev/null || tail -30 "$LOGS_DIR/build_${build_name}.log"
-        echo "=== End error output ==="
-    done
-    exit 1
-fi
-
-echo ""
-echo "Done! Artifacts in: $ARTIFACTS_DIR"
-ls -la "$ARTIFACTS_DIR"
+exit $status

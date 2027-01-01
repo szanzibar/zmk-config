@@ -45,21 +45,30 @@ ZMK_COMBO(r_dash_arrow, &r_dash_arrow, 15 35)
 ZMK_COMBO(l_equals_arrow, &l_equals_arrow, 14 34)
 ZMK_COMBO(r_equals_arrow, &r_equals_arrow, 15 34)
 
-// common keyboard shortcuts
-// TODO: create windows layer
+// common keyboard shortcuts, Toshy turns cmd into ctrl on Linux
 ZMK_COMBO(copy, &kp LG(C), 38 39)
 ZMK_COMBO(cut, &kp LG(X), 39 40)
 ZMK_COMBO(paste, &kp LG(V), 38 40)
 
-// German symbols
-ZMK_COMBO(a_um_mac, &a_um_mac, 25 57)
-ZMK_COMBO(o_um_mac, &o_um_mac, 26 57)
-ZMK_COMBO(u_um_mac, &u_um_mac, 28 57)
-ZMK_COMBO(ss_mac, &ss_mac, 34 57)
+// German symbols (macOS) right alt + letter, with right shift for upper case
+ZMK_COMBO(a_um_mac, &a_um_mac, 25 57, DVORAK)
+ZMK_COMBO(o_um_mac, &o_um_mac, 26 57, DVORAK)
+ZMK_COMBO(u_um_mac, &u_um_mac, 28 57, DVORAK)
+ZMK_COMBO(ss_mac, &ss_mac, 34 57, DVORAK)
 
-ZMK_COMBO(a_upper_umlaut_mac, &a_upper_umlaut_mac, 25 49 57)
-ZMK_COMBO(o_upper_umlaut_mac, &o_upper_umlaut_mac, 26 49 57)
-ZMK_COMBO(u_upper_umlaut_mac, &u_upper_umlaut_mac, 28 49 57)
+ZMK_COMBO(a_upper_umlaut_mac, &a_upper_umlaut_mac, 25 49 57, DVORAK)
+ZMK_COMBO(o_upper_umlaut_mac, &o_upper_umlaut_mac, 26 49 57, DVORAK)
+ZMK_COMBO(u_upper_umlaut_mac, &u_upper_umlaut_mac, 28 49 57, DVORAK)
+
+// German symbols (Linux) right cmd + letter, with right shift for upper case
+ZMK_COMBO(a_um_linux, &a_um_linux, 25 56, DVORAK)
+ZMK_COMBO(o_um_linux, &o_um_linux, 26 56, DVORAK)
+ZMK_COMBO(u_um_linux, &u_um_linux, 28 56, DVORAK)
+ZMK_COMBO(ss_linux, &ss_linux, 34 56, DVORAK)
+
+ZMK_COMBO(a_upper_umlaut_linux, &a_upper_umlaut_linux, 25 49 56, DVORAK)
+ZMK_COMBO(o_upper_umlaut_linux, &o_upper_umlaut_linux, 26 49 56, DVORAK)
+ZMK_COMBO(u_upper_umlaut_linux, &u_upper_umlaut_linux, 28 49 56, DVORAK)
 
 // F key vertical combos
 ZMK_COMBO(f1, &kp F1, 0 12)
@@ -74,24 +83,3 @@ ZMK_COMBO(f9, &kp F9, 8 20)
 ZMK_COMBO(f10, &kp F10, 9 21)
 ZMK_COMBO(f11, &kp F11, 10 22)
 ZMK_COMBO(f12, &kp F12, 11 23)
-
-/ {
-   combos {
-      compatible = "zmk,combos";
-      combo_a_umlaut_upper {
-         timeout-ms = <50>;
-         key-positions = <25 56>; // A, MACROS
-         bindings = <&a_upper_umlaut>;  
-      };
-      combo_o_umlaut_upper {
-         timeout-ms = <50>;
-         key-positions = <26 56>; // O, MACROS
-         bindings = <&o_upper_umlaut>;  
-      };
-      combo_u_umlaut_upper {
-         timeout-ms = <50>;
-         key-positions = <28 56>; // U, MACROS
-         bindings = <&u_upper_umlaut>;  
-      };
-   };
-};

@@ -3,7 +3,7 @@ This is ZMK firmware configuration for my Lilly58. A few things that shape my co
 - I'm a dvorak typist
 - I code mostly in Elixir, with some Typescript and occasionally C#.
 - I'm a native English speaker learning German, so sometimes need easy access to umlaut characters.
-- I regularly use my keyboard with Windows, Mac, and Android
+- I mostly use my keyboard with my work MacBook, then with CachyOS, where Toshy remaps the Mac shortcuts, and sometimes with Windows and Android
 - I value very fast typing. Switching layers (including using Shift) is relatively slow and cumbersome. This is why (for now?) 58 keys is a minimum since numbers, especially in programming, are so common.
 
 ## Notes
@@ -16,8 +16,19 @@ This is ZMK firmware configuration for my Lilly58. A few things that shape my co
 - Home row mods are not for me. I have too much muscle memory with Ctrl & shift, and enough thumb keys to cover all my modifier needs without needing to deal with hacks and timing.
 - Currently switching between the qwerty gaming layer and dvorak for typing is really cumbersome. Is there a very fast way I can switch between gaming and typing?
 
+## German characters
+
+| | ä ö ü | Ä Ö Ü | ß |
+|---|---|---|---|
+| Mac | right alt + letter | right alt + right shift + letter | right alt + s |
+| Linux | right cmd + letter | right cmd + right shift + letter | right cmd + s |
+| Windows | MACROS layer, on the letter | MACROS layer, above the letter | MACROS layer, on s |
+
+Press the keys together, as a combo. The Linux ones send right alt, double quote, then the letter, so right alt has to be the Compose key there (`compose:ralt` in the keyboard options).
+
 ## Flashing
 
-1. Build with `./build-local.sh`
-2. Run `./flash.sh`
-3. Put the **right** side into bootloader mode first, then the **left** side. Or connect both at the same time.
+1. Build with `./build-local.sh`. It needs Docker and puts the firmware in `artifacts/`.
+2. Run `./flash.sh` and follow its prompts, the **right** half first, then the **left** one.
+
+If the halves stop finding each other, run `./flash.sh settings_reset`, then `./flash.sh` again, and pair your devices again.

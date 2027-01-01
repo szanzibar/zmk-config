@@ -1,5 +1,17 @@
 // ZMK_MACRO comes from zmk-helpers by urob
 
+// German symbols (Linux) right alt is the Compose key, then double quote and the letter (s twice for ß)
+// At the default speed, the next letter you type can land inside the sequence.
+#define QUICK wait-ms = <5>; tap-ms = <5>;
+ZMK_MACRO(a_um_linux, QUICK bindings = <&kp RALT &kp DQT &kp A>;)
+ZMK_MACRO(o_um_linux, QUICK bindings = <&kp RALT &kp DQT &kp O>;)
+ZMK_MACRO(u_um_linux, QUICK bindings = <&kp RALT &kp DQT &kp U>;)
+ZMK_MACRO(ss_linux, QUICK bindings = <&kp RALT &kp S &kp S>;)
+
+ZMK_MACRO(a_upper_umlaut_linux, QUICK bindings = <&kp RALT &kp DQT &kp LS(A)>;)
+ZMK_MACRO(o_upper_umlaut_linux, QUICK bindings = <&kp RALT &kp DQT &kp LS(O)>;)
+ZMK_MACRO(u_upper_umlaut_linux, QUICK bindings = <&kp RALT &kp DQT &kp LS(U)>;)
+
 // German symbols (windows)
 ZMK_MACRO(a_um, bindings = <&macro_press &kp LALT>, <&macro_tap &kp KP_N1 &kp KP_N3 &kp KP_N2>, <&macro_release &kp LALT>;)
 ZMK_MACRO(o_um, bindings = <&macro_press &kp LALT>, <&macro_tap &kp KP_N1 &kp KP_N4 &kp KP_N8>, <&macro_release &kp LALT>;)
@@ -26,4 +38,4 @@ ZMK_MACRO(l_dash_arrow, bindings = <&kp LESS_THAN &kp MINUS>;)
 ZMK_MACRO(r_dash_arrow, bindings = <&kp MINUS &kp GREATER_THAN>;)
 ZMK_MACRO(l_equals_arrow, bindings = <&kp LESS_THAN &kp EQUAL>;)
 ZMK_MACRO(r_equals_arrow, bindings = <&kp EQUAL &kp GREATER_THAN>;)
-ZMK_MACRO(triple_grave, bindings = <&kp GRAVE &kp GRAVE &kp GRAVE>;)
+ZMK_MACRO(triple_grave, bindings = <&kp GRAVE &kp GRAVE &kp GRAVE>;)

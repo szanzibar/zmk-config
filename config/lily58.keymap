@@ -28,11 +28,23 @@
 	cs-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>;
 };
 
+// The high voltage DC/DC stage draws more than it saves on a nice!nano v2.
+// https://github.com/zmkfirmware/zmk/issues/2990
+&reg0 {
+	status = "disabled";
+};
+
+// No layer binds the encoder, and its pull-ups can drain the battery.
+&left_encoder {
+	status = "disabled";
+};
+
 / {
 	keymap {
 		compatible = "zmk,keymap";
 
 		dvorak_layer {
+			display-name = "DVORAK";
 			bindings = <
 // ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐                     ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐
 	&kp ESC   &kp N1    &kp N2    &kp N3    &kp N4    &kp N5                          &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
@@ -49,6 +61,7 @@
 		};
 
 		symbols_layer {
+			display-name = "SYMBOLS";
 			bindings = <
 // ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐                     ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐
 	&kp F1    &kp F2    &kp F3    &kp F4    &kp F5    &kp F6                          &kp F7    &kp F8    &kp F9    &kp F10   &kp F11   &kp F12
@@ -65,6 +78,7 @@
 		};
 
 		media_layer {
+			display-name = "MEDIA";
 			bindings = <
 // ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐                     ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐
    &bt BT_CLR BT(0)     BT(1)     BT(2)     BT(3)     BT(4)                        &trans &kp KP_NUM &kp KP_SLASH &kp KP_MULTIPLY &kp KP_MINUS &trans
@@ -81,11 +95,12 @@
 		};
 
 		macros_layer {
+			display-name = "MACROS";
 			bindings = <
 // ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐                     ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐
 	&trans    &trans    &trans    &trans    &trans    &trans                          &trans    &trans    &trans    &trans    &trans    &trans
 // ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤                     ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
-	&trans    &trans    &trans    &trans    &trans    &trans                          &trans    U_WH_D    U_MS_U    U_WH_U    &trans    &trans
+	&trans &a_upper_umlaut &o_upper_umlaut &trans &u_upper_umlaut &trans              &trans    U_WH_D    U_MS_U    U_WH_U    &trans    &trans
 // ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤                     ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
 	&trans    &a_um     &o_um     &trans    &u_um     &trans                          &trans    U_MS_L    U_MS_D    U_MS_R    &ss       &trans
 // ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┼─────────┐ ┌─────────┼─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
@@ -97,6 +112,7 @@
 		};
 
 		gaming_layer {
+			display-name = "GAMING";
 			bindings = <
 // ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐                     ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐
 	&kp ESC   &kp N1    &kp N2    &kp N3    &kp N4    &kp N5                          &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSPC

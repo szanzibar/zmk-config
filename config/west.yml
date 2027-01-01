@@ -4,20 +4,15 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: urob
       url-base: https://github.com/urob
-      # support nice_oled and nice_epaper
-    - name: mctechnology17
-      url-base: https://github.com/mctechnology17
   projects:
+    # Pinned to main because v0.3 never inverts the nice!view's voltage, which wears the panel.
+    # Keep .github/workflows/build.yml on the same commit.
     - name: zmk
       remote: zmkfirmware
-      revision: v0.3
+      revision: 603bc3c75759ae59ead26d7e772f91157833a2e8
       import: app/west.yml
     - name: zmk-helpers
       remote: urob
-      revision: v0.3 # Should match ZMK release.
-      # support nice_oled and nice_epaper
-    - name: zmk-nice-oled
-      remote: mctechnology17
-      revision: main
+      revision: 27cb9354c0076cf101ba0f6a381bfb58a42071c8
   self:
     path: config
