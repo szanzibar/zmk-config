@@ -4,6 +4,8 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: urob
       url-base: https://github.com/urob
+    - name: gpeye
+      url-base: https://github.com/GPeye
   projects:
     # Pinned to main because v0.3 never inverts the nice!view's voltage, which wears the panel.
     # Keep .github/workflows/build.yml on the same commit.
@@ -14,5 +16,9 @@ manifest:
     - name: zmk-helpers
       remote: urob
       revision: 27cb9354c0076cf101ba0f6a381bfb58a42071c8
+    # The pictures on the screens.
+    - name: hammerbeam-slideshow
+      remote: gpeye
+      revision: 9c16436efa4c87d19e2e4558927969c7ddd5851d
   self:
     path: config
